@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="dynamic-background" class="background">
+        <div class="background-image"></div>
+        <div class="background-overlay"></div>
+    </div>
+    
+    <div class="app-layout">
+        <!-- Left sidebar: saved cities (desktop) -->
+        <aside class="sidebar">
+            <div class="glass-panel sidebar-panel">
+                <h3 class="sidebar-title">Locations</h3>
+                <ul id="saved-cities" class="saved-cities-list">
+                    <li class="saved-city active" data-city="Bangalore">Bangalore</li>
+                    <li class="saved-city" data-city="London">London</li>
+                    <li class="saved-city" data-city="Tokyo">Tokyo</li>
+                    <li class="saved-city" data-city="Dubai">Dubai</li>
+                    <li class="saved-city" data-city="Paris">Paris</li>
+                    <li class="saved-city" data-city="New York">New York</li>
+                    <li class="saved-city" data-city="Mumbai">Mumbai</li>
+                    <li class="saved-city" data-city="Delhi">Delhi</li>
+                    <li class="saved-city" data-city="Surat">Surat</li>
+                </ul>
+            </div>
+        </aside>
+        
+        <!-- Main content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="search-wrapper glass-panel">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="city-input" class="search-input" placeholder="Search city" autocomplete="off" spellcheck="false">
+                    <button type="button" id="search-btn" class="search-btn" aria-label="Search">Search</button>
+                </div>
+            </header>
+            
+            <div id="weather-content" class="weather-content">
+                <!-- Loading -->
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Loading...</p>
+                </div>
+                
+                <!-- Error -->
+                <div id="error" class="error-card glass-panel hidden">
+                    <div class="error-icon">☁</div>
+                    <p>Unable to find this city.</p>
+                    <span>Try a different location</span>
+                </div>
+                
+                <!-- Weather data -->
+                <div id="weather-data" class="weather-data hidden">
+                    <div class="main-weather-card glass-panel floating-card">
+                        <div class="location-header">
+                            <h1 class="city-name" id="city-name">—</h1>
+                            <span class="local-time" id="local-time"></span>
+                        </div>
+                        <div class="temp-hero">
+                            <img class="weather-icon" id="weather-icon" src="" alt="">
+                            <span class="temperature" id="temperature">—°</span>
+                        </div>
+                        <p class="weather-desc" id="weather-desc">—</p>
+                        <p class="feels-like" id="feels-like">Feels like —°</p>
+                        
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <span class="stat-value" id="humidity">—%</span>
+                                <span class="stat-label">Humidity</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="wind">— km/h</span>
+                                <span class="stat-label">Wind</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="pressure">— mb</span>
+                                <span class="stat-label">Pressure</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="visibility">— km</span>
+                                <span class="stat-label">Visibility</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hourly forecast -->
+                    <section class="section hourly-section">
+                        <h2 class="section-title">Hourly Forecast</h2>
+                        <div class="hourly-scroll">
+                            <div id="hourly-forecast" class="hourly-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- 7-day forecast -->
+                    <section class="section forecast-section">
+                        <h2 class="section-title">7-Day Forecast</h2>
+                        <div id="week-forecast" class="week-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
