@@ -70,6 +70,161 @@ body {
     background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.4) 100%);
 }
 
+/* Per-condition gradient fallbacks (applied to .background-image when no photo) */
+.background-image.cond-clear-day   { background: linear-gradient(160deg, #2196f3 0%, #64b5f6 45%, #bbdefb 100%); }
+.background-image.cond-clear-night { background: linear-gradient(160deg, #0b1026 0%, #1a2a5e 55%, #2c3e75 100%); }
+.background-image.cond-clouds      { background: linear-gradient(160deg, #5d6d7e 0%, #85929e 50%, #aeb6bf 100%); }
+.background-image.cond-rain        { background: linear-gradient(160deg, #2c3e50 0%, #34495e 50%, #4a6278 100%); }
+.background-image.cond-snow        { background: linear-gradient(160deg, #5b6b82 0%, #9fb0c4 55%, #d6e0ea 100%); }
+.background-image.cond-thunder     { background: linear-gradient(160deg, #1a1a2e 0%, #232342 50%, #3a3a5a 100%); }
+.background-image.cond-fog         { background: linear-gradient(160deg, #6b7280 0%, #909aa5 50%, #c0c6cd 100%); }
+
+/* ================= Animated weather effects layer ================= */
+.weather-fx {
+    position: fixed;
+    inset: 0;
+    z-index: -1;            /* above .background (-2), below glass cards */
+    overflow: hidden;
+    pointer-events: none;
+}
+.weather-fx * { pointer-events: none; }
+
+/* ---- Rain ---- */
+.fx-raindrop {
+    position: absolute;
+    top: -12%;
+    width: 1.5px;
+    height: 70px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(190,215,255,0.55) 100%);
+    border-radius: 0 0 2px 2px;
+    animation: fx-rain-fall linear infinite;
+    will-change: transform;
+}
+@keyframes fx-rain-fall {
+    0%   { transform: translateY(0); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translateY(115vh); opacity: 1; }
+}
+
+/* ---- Snow ---- */
+.fx-snowflake {
+    position: absolute;
+    top: -5%;
+    color: #fff;
+    text-shadow: 0 0 4px rgba(255,255,255,0.6);
+    animation: fx-snow-fall linear infinite;
+    will-change: transform;
+}
+@keyframes fx-snow-fall {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.9; }
+    100% { transform: translateY(108vh) translateX(40px) rotate(360deg); opacity: 0.9; }
+}
+
+/* ---- Clouds ---- */
+.fx-cloud {
+    position: absolute;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.55) 45%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    filter: blur(8px);
+    opacity: 0.55;
+    animation: fx-cloud-drift linear infinite;
+    will-change: transform;
+}
+@keyframes fx-cloud-drift {
+    0%   { transform: translateX(-30vw); }
+    100% { transform: translateX(130vw); }
+}
+
+/* ---- Sun / clear glow ---- */
+.fx-sun {
+    position: absolute;
+    top: 8%;
+    right: 10%;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,236,170,0.95) 0%, rgba(255,213,110,0.55) 40%, rgba(255,200,80,0) 72%);
+    animation: fx-sun-pulse 5s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+.fx-sun-rays {
+    position: absolute;
+    top: 8%;
+    right: 10%;
+    width: 220px;
+    height: 220px;
+    margin: -40px;
+    padding: 40px;
+    box-sizing: content-box;
+    background: conic-gradient(from 0deg,
+        rgba(255,225,140,0) 0deg, rgba(255,225,140,0.22) 6deg, rgba(255,225,140,0) 12deg,
+        rgba(255,225,140,0) 30deg, rgba(255,225,140,0.22) 36deg, rgba(255,225,140,0) 42deg,
+        rgba(255,225,140,0) 60deg, rgba(255,225,140,0.22) 66deg, rgba(255,225,140,0) 72deg,
+        rgba(255,225,140,0) 90deg, rgba(255,225,140,0.22) 96deg, rgba(255,225,140,0) 102deg,
+        rgba(255,225,140,0) 120deg, rgba(255,225,140,0.22) 126deg, rgba(255,225,140,0) 132deg,
+        rgba(255,225,140,0) 150deg, rgba(255,225,140,0.22) 156deg, rgba(255,225,140,0) 162deg,
+        rgba(255,225,140,0) 180deg, rgba(255,225,140,0.22) 186deg, rgba(255,225,140,0) 192deg,
+        rgba(255,225,140,0) 210deg, rgba(255,225,140,0.22) 216deg, rgba(255,225,140,0) 222deg,
+        rgba(255,225,140,0) 240deg, rgba(255,225,140,0.22) 246deg, rgba(255,225,140,0) 252deg,
+        rgba(255,225,140,0) 270deg, rgba(255,225,140,0.22) 276deg, rgba(255,225,140,0) 282deg,
+        rgba(255,225,140,0) 300deg, rgba(255,225,140,0.22) 306deg, rgba(255,225,140,0) 312deg,
+        rgba(255,225,140,0) 330deg, rgba(255,225,140,0.22) 336deg, rgba(255,225,140,0) 342deg);
+    border-radius: 50%;
+    -webkit-mask: radial-gradient(circle, transparent 38%, #000 39%, #000 70%, transparent 72%);
+            mask: radial-gradient(circle, transparent 38%, #000 39%, #000 70%, transparent 72%);
+    animation: fx-sun-spin 60s linear infinite;
+    will-change: transform;
+}
+@keyframes fx-sun-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.95; }
+    50%      { transform: scale(1.08); opacity: 1; }
+}
+@keyframes fx-sun-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---- Thunderstorm lightning flash (full-layer) ---- */
+.fx-lightning {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.9);
+    opacity: 0;
+    animation: fx-flash 7s linear infinite;
+    will-change: opacity;
+}
+@keyframes fx-flash {
+    0%, 100%      { opacity: 0; }
+    2%            { opacity: 0.85; }
+    4%            { opacity: 0.1; }
+    6%            { opacity: 0.7; }
+    8%            { opacity: 0; }
+    52%           { opacity: 0; }
+    54%           { opacity: 0.6; }
+    56%           { opacity: 0; }
+}
+
+/* ---- Fog drift ---- */
+.fx-fog-band {
+    position: absolute;
+    left: -20%;
+    width: 140%;
+    height: 160px;
+    background: linear-gradient(to right, rgba(220,225,230,0) 0%, rgba(220,225,230,0.35) 50%, rgba(220,225,230,0) 100%);
+    filter: blur(14px);
+    animation: fx-fog-drift linear infinite;
+    will-change: transform;
+}
+@keyframes fx-fog-drift {
+    0%   { transform: translateX(-12%); }
+    50%  { transform: translateX(12%); }
+    100% { transform: translateX(-12%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .weather-fx * { animation: none !important; }
+}
+
 /* Glass panel - core glassmorphism */
 .glass-panel {
     background: var(--glass-bg);
